@@ -68,26 +68,28 @@ button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 <div id="rotateNotice"><div class="inner"><div style="font-size:48px">↻</div><h2>Поверни телефон</h2><p>Игра рассчитана на горизонтальный экран. Поверни устройство боком.</p></div></div>
 <div id="auth" class="screen"><div class="panel">
   <div class="logo">WILDLANDS</div><div class="tag">SURVIVE · BUILD · EXPLORE</div>
-  <h2>Вход в игру</h2><p class="sub">Выбери способ входа. Это локальный прототип: аккаунт и прогресс хранятся только в этом браузере.</p>
-  <div class="auth-actions">
-    <button id="googleBtn">◉ Войти через Google</button>
-    <button class="secondary" id="guestBtn">Войти как Гость</button>
-  </div>
-  <p class="sub" style="font-size:11px;margin-top:18px">Google-вход здесь имитируется — настоящий OAuth требует серверной настройки и Google Cloud Console.</p>
+  <h2 id="authTitle">Вход в игру</h2>
+  <div id="authMode" class="sub" style="font-size:12px"></div>
+  <input id="aLogin" class="field" maxlength="16" autocomplete="username" autocapitalize="none" placeholder="Логин (a-z, 0-9, _ ; 3–16 символов)">
+  <input id="aPass" class="field" type="password" autocomplete="current-password" placeholder="Пароль (минимум 6 символов)">
+  <input id="aPass2" class="field" type="password" autocomplete="new-password" placeholder="Повтори пароль" style="display:none">
+  <div id="authErr" style="color:#ff8a7a;font-size:13px;min-height:18px"></div>
+  <div class="auth-actions"><button id="aSubmit">Войти</button><button class="secondary" id="aSwitch">Нет аккаунта? Регистрация</button></div>
 </div></div>
-<div id="googleModal" class="screen" style="display:none;z-index:8"><div class="panel" style="max-width:440px">
-  <h2>Демо-вход Google</h2><p class="sub">Укажи имя для локального профиля (это не подключение к Google).</p>
-  <input id="googleName" class="field" maxlength="18" placeholder="Например, Survivor">
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="googleConfirm">Продолжить</button><button class="secondary" id="googleCancel">Отмена</button></div>
+<div id="rolesModal" class="screen" style="display:none;z-index:8"><div class="panel" style="max-width:460px">
+  <h2>Роли игроков</h2><p class="sub">Введи ID игрока (например 100001).</p>
+  <input id="rId" class="field" inputmode="numeric" placeholder="ID игрока">
+  <div id="rInfo" class="sub" style="min-height:22px"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="rFind">Найти</button><button id="rMake" style="display:none">Сделать админом</button><button id="rDrop" class="danger" style="display:none">Снять админа</button><button class="secondary" id="rClose">Закрыть</button></div>
 </div></div>
 <div id="lobby" class="screen"><div class="panel">
-  <div class="topline"><div><div class="logo" style="font-size:clamp(30px,6vw,48px)">WILDLANDS</div><div class="tag" style="margin-bottom:0">СЕТЬ ВЫЖИВАНИЯ</div></div><div style="text-align:right"><div id="profileName">Игрок</div><button class="danger" id="logout" style="margin-top:8px">Выйти</button></div></div>
+  <div class="topline"><div><div class="logo" style="font-size:clamp(30px,6vw,48px)">WILDLANDS</div><div class="tag" style="margin-bottom:0">СЕТЬ ВЫЖИВАНИЯ</div></div><div style="text-align:right"><div id="profileName">Игрок</div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="secondary" id="rolesBtn" style="display:none">👑 Роли</button><button class="danger" id="logout">Выйти</button></div></div></div>
   <h2 style="margin:25px 0 4px">Выбор сервера</h2><p class="sub">Выбери мир. Настройки сервера применятся при запуске игры.</p>
   <div class="server-grid">
     <div class="server"><h3 class="accent">01 / PVP АРЕНА</h3><p>Сражения, стартовое оружие, агрессивные противники и повышенный урон.</p><div class="stats"><span>● <b>128</b> онлайн (демо)</span><span>◉ 32 ms</span></div><button data-server="pvp">Играть</button></div>
     <div class="server"><h3 class="accent">02 / ПРОСТОЕ ВЫЖИВАНИЕ (1x)</h3><p>Классический баланс. Обычная добыча, голод, жажда и крафт.</p><div class="stats"><span>● <b>64</b> онлайн (демо)</span><span>◉ 48 ms</span></div><button data-server="normal">Играть</button></div>
     <div class="server"><h3 class="accent">03 / 10x ВЫЖИВАНИЕ</h3><p>Добыча x10, больше ресурсов на острове и ускоренное создание предметов.</p><div class="stats"><span>● <b>203</b> онлайн (демо)</span><span>◉ 24 ms</span></div><button data-server="x10">Играть</button></div>
-    <div class="server" style="border-color:#a33"><h3 class="accent">04 / ADMIN · TEST</h3><p>Тестовый сервер: безлимитные ресурсы, вся экипировка, ADMIN PANEL. Локальный демо-режим без серверной проверки прав.</p><div class="stats"><span>● локально</span></div><button data-server="admin">Играть</button></div>
+    <div class="server" id="srvAdmin" style="border-color:#a33;display:none"><h3 class="accent">04 / ADMIN · TEST</h3><p>Тестовый сервер: безлимитные ресурсы, вся экипировка, ADMIN PANEL. Только для админов.</p><div class="stats"><span>● VIP / ADMIN</span></div><button data-server="admin">Играть</button></div>
   </div>
 </div></div>
 <div id="game"><div id="hud">
@@ -126,14 +128,76 @@ const configs={
  admin:{name:'ADMIN / TEST SERVER',mult:1,damage:.5,aggro:12,enemySpeed:1.3,spawn:1,start:{},resourceCount:12,guns:['rev','deagle','ak','sniper'],ammo:{pistol:999,rifle:999},animals:6}
 };
 function showScreen(id){screens.forEach(s=>$(s).style.display=s===id?'flex':'none');if(id==='game')$('game').style.display='block';else $('game').style.display='none'}
-function enter(name,method){profile={name,method};localStorage.setItem('wildlands_profile',JSON.stringify(profile));$('profileName').textContent=name;showScreen('lobby')}
-const saved=localStorage.getItem('wildlands_profile');if(saved){try{profile=JSON.parse(saved);$('profileName').textContent=profile.name;showScreen('lobby')}catch{showScreen('auth')}}else showScreen('auth');
-$('guestBtn').onclick=()=>enter('Guest_'+Math.floor(1000+Math.random()*9000),'guest');
-$('googleBtn').onclick=()=>{$('googleModal').style.display='flex';$('googleName').value=profile?.name||''};
-$('googleCancel').onclick=()=>$('googleModal').style.display='none';
-$('googleConfirm').onclick=()=>{const n=$('googleName').value.trim();if(!n){toast('Введи ник');return}$('googleModal').style.display='none';enter(n,'demo-google')};
-$('logout').onclick=()=>{localStorage.removeItem('wildlands_profile');profile=null;showScreen('auth')};
-document.querySelectorAll('[data-server]').forEach(b=>b.onclick=()=>startGame(b.dataset.server));
+/* ===== АККАУНТЫ ===== */
+const FIREBASE_CONFIG={apiKey:"AIzaSyB7fF9wM-k8D8MkiS_HhDN6FeuXhSHYPaQ",authDomain:"king-of-survival-b65f5.firebaseapp.com",projectId:"king-of-survival-b65f5",storageBucket:"king-of-survival-b65f5.firebasestorage.app",messagingSenderId:"309991721282",appId:"1:309991721282:web:3b2e202b8472cda03320db"}; // <-- СЮДА вставить firebaseConfig
+const FB_ON=!!FIREBASE_CONFIG.apiKey;
+const toEmail=l=>l+'@wildlands.app';
+const isAdminRole=r=>r==='admin'||r==='owner';
+let BE=null,authMode='login',busy=false;
+const b64=u=>btoa(String.fromCharCode(...u)),unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function pbk(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},k,256)))}
+function localBE(){
+ const rd=()=>{try{return JSON.parse(localStorage.getItem('wl_users')||'{}')}catch{return{}}},wr=u=>localStorage.setItem('wl_users',JSON.stringify(u));
+ const pub=(l,u)=>({uid:l,login:l,playerId:u.playerId,role:u.role});
+ return{
+  async register(l,p){const U=rd();if(U[l])throw{code:'auth/email-already-in-use'};const salt=crypto.getRandomValues(new Uint8Array(16));const n=Object.values(U).reduce((m,x)=>Math.max(m,x.playerId),100000)+1;U[l]={salt:b64(salt),hash:await pbk(p,salt),playerId:n,role:Object.keys(U).length?'player':'owner'};wr(U);localStorage.setItem('wl_session',l);return pub(l,U[l])},
+  async login(l,p){const U=rd(),u=U[l];if(!u||await pbk(p,unb64(u.salt))!==u.hash)throw{code:'auth/invalid-credential'};localStorage.setItem('wl_session',l);return pub(l,u)},
+  async logout(){localStorage.removeItem('wl_session')},
+  async restore(){const l=localStorage.getItem('wl_session'),U=rd();return l&&U[l]?pub(l,U[l]):null},
+  async findByPlayerId(id){const U=rd();for(const l in U)if(U[l].playerId===id)return pub(l,U[l]);return null},
+  async setRole(uid,role){const U=rd();U[uid].role=role;wr(U)}
+ }
+}
+async function initFirebase(){
+ const u=m=>`https://www.gstatic.com/firebasejs/10.12.2/firebase-${m}.js`;
+ const [A,AU,FS]=await Promise.all([import(u('app')),import(u('auth')),import(u('firestore'))]);
+ const app=A.initializeApp(FIREBASE_CONFIG),auth=AU.getAuth(app),db=FS.getFirestore(app);
+ const prof=async uid=>{const s=await FS.getDoc(FS.doc(db,'users',uid));return s.exists()?{uid,...s.data()}:null};
+ return{
+  async register(l,p){
+   const c=await AU.createUserWithEmailAndPassword(auth,toEmail(l),p);
+   try{await FS.runTransaction(db,async t=>{const cr=FS.doc(db,'meta','counter'),n=(await t.get(cr)).data().next;t.update(cr,{next:n+1});t.set(FS.doc(db,'users',c.user.uid),{login:l,name:l,playerId:n,role:'player',createdAt:FS.serverTimestamp()})})}
+   catch(e){await AU.deleteUser(c.user).catch(()=>{});throw e}
+   return prof(c.user.uid)},
+  async login(l,p){const c=await AU.signInWithEmailAndPassword(auth,toEmail(l),p);const p2=await prof(c.user.uid);if(!p2)throw{code:'wl/no-profile'};return p2},
+  logout:()=>AU.signOut(auth),
+  restore:()=>new Promise((res,rej)=>{const un=AU.onAuthStateChanged(auth,async u=>{un();try{res(u?await prof(u.uid):null)}catch(e){rej(e)}},rej)}),
+  async findByPlayerId(id){const q=await FS.getDocs(FS.query(FS.collection(db,'users'),FS.where('playerId','==',id)));return q.empty?null:{uid:q.docs[0].id,...q.docs[0].data()}},
+  async setRole(uid,role){await FS.updateDoc(FS.doc(db,'users',uid),{role})}
+ }
+}
+const ERR={'auth/email-already-in-use':'Такой логин уже занят','auth/invalid-credential':'Неверный логин или пароль','auth/user-not-found':'Неверный логин или пароль','auth/wrong-password':'Неверный логин или пароль','auth/weak-password':'Пароль минимум 6 символов','auth/network-request-failed':'Нет интернета','auth/too-many-requests':'Слишком много попыток, подожди немного','permission-denied':'Сервер отклонил запрос (проверь правила Firestore)','wl/no-profile':'Профиль не найден'};
+const aErr=m=>$('authErr').textContent=m||'';
+function setAuthMode(m){authMode=m;const r=m==='reg';$('authTitle').textContent=r?'Регистрация':'Вход в игру';$('aSubmit').textContent=r?'Создать аккаунт':'Войти';$('aSwitch').textContent=r?'Уже есть аккаунт? Войти':'Нет аккаунта? Регистрация';$('aPass2').style.display=r?'block':'none';$('aPass').autocomplete=r?'new-password':'current-password';aErr('')}
+function enter(p){
+ profile={uid:p.uid,name:p.login,id:p.playerId,role:p.role};
+ $('profileName').textContent=p.login+' · #'+p.playerId+(p.role==='owner'?' · ВЛАДЕЛЕЦ':p.role==='admin'?' · АДМИН':'');
+ $('srvAdmin').style.display=isAdminRole(p.role)?'':'none';
+ $('rolesBtn').style.display=p.role==='owner'?'':'none';
+ showScreen('lobby')}
+$('aSwitch').onclick=()=>setAuthMode(authMode==='reg'?'login':'reg');
+$('aSubmit').onclick=async()=>{
+ if(busy)return;const l=$('aLogin').value.trim().toLowerCase(),p=$('aPass').value;
+ if(!/^[a-z0-9_]{3,16}$/.test(l))return aErr('Логин: 3–16 символов, только a-z, 0-9 и _');
+ if(p.length<6)return aErr('Пароль минимум 6 символов');
+ if(authMode==='reg'&&p!==$('aPass2').value)return aErr('Пароли не совпадают');
+ if(!BE)return aErr('Нет связи с сервером. Проверь интернет и перезапусти.');
+ busy=true;$('aSubmit').disabled=true;aErr('Подожди…');
+ try{const u=authMode==='reg'?await BE.register(l,p):await BE.login(l,p);$('aPass').value=$('aPass2').value='';aErr('');enter(u)}
+ catch(e){aErr(ERR[e&&(e.code)]||'Ошибка: '+((e&&e.code)||e))}
+ busy=false;$('aSubmit').disabled=false};
+$('logout').onclick=async()=>{try{await BE.logout()}catch{}profile=null;showScreen('auth')};
+let roleTarget=null;
+$('rolesBtn').onclick=()=>{$('rolesModal').style.display='flex';$('rInfo').textContent='';$('rMake').style.display=$('rDrop').style.display='none'};
+$('rClose').onclick=()=>$('rolesModal').style.display='none';
+$('rFind').onclick=async()=>{try{const t=await BE.findByPlayerId(parseInt($('rId').value,10));roleTarget=t;if(!t){$('rInfo').textContent='Игрок не найден';$('rMake').style.display=$('rDrop').style.display='none';return}
+ $('rInfo').textContent=t.login+' · #'+t.playerId+' · роль: '+t.role;const ow=t.role==='owner';$('rMake').style.display=(t.role==='player')?'':'none';$('rDrop').style.display=(t.role==='admin')?'':'none'}catch(e){$('rInfo').textContent='Ошибка: '+(e.code||e)}};
+const setRole=async r=>{try{await BE.setRole(roleTarget.uid,r);roleTarget.role=r;toast('Роль изменена: '+r);$('rFind').onclick()}catch(e){$('rInfo').textContent='Ошибка: '+(e.code||e)}};
+$('rMake').onclick=()=>setRole('admin');$('rDrop').onclick=()=>setRole('player');
+setAuthMode('login');showScreen('auth');
+if(!FB_ON)$('authMode').textContent='Режим без сервера: аккаунты только на этом устройстве.';
+(async()=>{try{BE=FB_ON?await initFirebase():localBE();const p=await BE.restore();if(p)enter(p)}catch(e){console.warn(e);aErr('Нет связи с сервером. Проверь интернет.')}})();
+document.querySelectorAll('[data-server]').forEach(b=>b.onclick=()=>{if(b.dataset.server==='admin'&&!(profile&&isAdminRole(profile.role))){toast('Только для админов');return}startGame(b.dataset.server)});
 $('backMenu').onclick=()=>{loopId++;if(renderer){renderer.domElement.remove();renderer.dispose();renderer=null}fireHeld=0;aimOn=0;craftOpen=false;panel=null;$('panel').style.display='none';$('scope').style.display='none';$('craft').style.display='none';showScreen('lobby')};
 function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',1700)}
 function mat(color){return M(color)}
@@ -230,6 +294,7 @@ function adm(a){if(server!=='admin')return;const x=player.x-Math.sin(player.yaw)
 $('mapBtn').onclick=()=>openPanel('map');$('gearBtn').onclick=()=>openPanel('gear');$('invBtn').onclick=()=>openPanel('inv');$('admBtn').onclick=()=>openPanel('adm');$('pClose').onclick=closePanel;
 $('pBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w)wear(b.dataset.w);else if(b.dataset.a)adm(b.dataset.a)});
 function startGame(mode){
+ if(mode==='admin'&&!(profile&&isAdminRole(profile.role)))return;
  if(renderer){renderer.domElement.remove();renderer.dispose();renderer=null}
  server=mode;const cfg=configs[mode];
  inventory={wood:0,stone:0,food:0,water:0,fire:0,meat:0,fat:0,hide:0,sulfur:0,iron:0,...cfg.start};
